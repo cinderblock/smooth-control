@@ -17,8 +17,10 @@
   },
   "devDependencies": {
     "@types/node": "^13.5.0",
+    "@types/source-map-support": "^0.5.1",
     "@types/usb": "^1.5.1",
     "prettier": "^1.19.1",
+    "source-map-support": "^0.5.16",
     "tslint": "^6.0.0",
     "typescript": "^3.7.5"
   },

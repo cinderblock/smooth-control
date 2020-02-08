@@ -7,6 +7,8 @@ import { SharedPromise } from './utils/SharedPromise';
 import { motors } from './ConnectedMotorManager';
 import { ReadData, Command, reportLength, parseHostDataIN, CommandMode } from './parseData';
 
+import 'source-map-support/register';
+
 export {
   CommandMode,
   ClearFaultCommand,
@@ -231,16 +233,22 @@ export default function USBInterface(serial: string, options?: Options): USBInte
   }
 
   function close() {
+    info('closing');
     if (!device) return;
 
     const dev = device;
 
-    if (!polling) dev.close();
-    else {
+    if (!polling) {
+      info('really closing');
+      dev.close();
+    } else {
+      info('polling close wait');
       events.on('data', () => {
+        info('really closing');
         dev.close();
       });
       events.once('error', () => {
+        info('closing error');
         dev.close();
       });
       polling = 0;
@@ -250,9 +258,12 @@ export default function USBInterface(serial: string, options?: Options): USBInte
     if (found) {
       found.consumer = undefined;
       found.device = undefined;
+      info('removing motor from list');
     } else {
       throw new Error('How is the device not found?');
     }
+
+    info('done closing');
   }
 
   function onDetach() {
